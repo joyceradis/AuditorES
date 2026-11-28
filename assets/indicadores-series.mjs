@@ -1,4 +1,4 @@
-import { data } from './atlas-data.mjs';
+import { data } from './indicadores-dados.mjs';
 
 const records = new Map(data.map(row => [row.id, row]));
 const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });

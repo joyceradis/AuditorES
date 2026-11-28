@@ -66,3 +66,8 @@ O teste de navegador usa uma prévia temporária do mesmo pacote que vai ao GitH
 ## Publicação
 
 Após integrar uma mudança na `main`, acompanhe o fluxo **Verificar e publicar AuditorES** no GitHub. A publicação acontece apenas após a suíte passar e o pacote público ser criado. Confirme que a revisão do fluxo corresponde ao commit publicado e que `auditor/workspace.html` retorna 404. Na configuração do GitHub Pages, a origem é **GitHub Actions**.
+
+
+## Arquivos do painel municipal
+
+O gerador usa `assets/indicadores.mjs`, os módulos `indicadores-*.mjs` e `ficha-municipal.css`. Para registros novos, edite o acervo do município conforme a tabela acima. Os endereços antigos de assets com prefixo `atlas` são gerados na publicação para páginas em cache. As classes CSS existentes e o identificador `atlas-protecao-social-v1` da exportação JSON são compatibilidade de interface e formato.

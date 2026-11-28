@@ -12,10 +12,17 @@ from scripts.contratos_publicos import render_contratos
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://example.org/AuditorES/"
 PUBLIC_ASSETS = {
-    "assets/marca.svg", "assets/series-locales.mjs", "assets/public.css", "assets/home.css", "assets/home.mjs", "assets/atlas.css",
-    "assets/atlas-data.mjs", "assets/atlas.mjs", "assets/atlas-query.mjs",
-    "assets/atlas-series.mjs", "assets/inter-latin.woff2", "assets/inter-OFL.txt",
+    "assets/marca.svg", "assets/series-locales.mjs", "assets/public.css", "assets/home.css", "assets/home.mjs", "assets/ficha-municipal.css",
+    "assets/indicadores-dados.mjs", "assets/indicadores.mjs", "assets/indicadores-consulta.mjs",
+    "assets/indicadores-series.mjs", "assets/inter-latin.woff2", "assets/inter-OFL.txt",
     "assets/municipios.css", "assets/municipio-nav.mjs", "assets/municipios-catalogo.mjs", "assets/contratos.css",
+}
+LEGACY_ASSETS = {
+    "assets/atlas-data.mjs": "assets/indicadores-dados.mjs",
+    "assets/atlas-query.mjs": "assets/indicadores-consulta.mjs",
+    "assets/atlas-series.mjs": "assets/indicadores-series.mjs",
+    "assets/atlas.mjs": "assets/indicadores.mjs",
+    "assets/atlas.css": "assets/ficha-municipal.css",
 }
 CITIES, _, _ = load_catalog()
 CITY_PAGES = {f'municipios/{city["slug"]}/index.html' for city in CITIES}
@@ -66,7 +73,11 @@ class PublicationTest(unittest.TestCase):
 
     def test_only_reviewed_files_enter_publication(self):
         actual = {file.relative_to(self.output).as_posix() for file in self.output.rglob("*") if file.is_file()}
-        self.assertEqual(actual, PUBLIC_PAGES | PUBLIC_ASSETS | {"site/acervo/3203346.json"})
+        self.assertEqual(actual, PUBLIC_PAGES | PUBLIC_ASSETS | set(LEGACY_ASSETS) | {"site/acervo/3203346.json"})
+
+        for antigo, atual in LEGACY_ASSETS.items():
+            with self.subTest(antigo=antigo):
+                self.assertEqual((self.output / antigo).read_bytes(), (self.output / atual).read_bytes())
 
         # Mesmo se alguém substituir a origem do Pages, fontes de build e dados privados ficam fora.
         config = (ROOT / "_config.yml").read_text(encoding="utf-8")
@@ -169,7 +180,7 @@ class PublicationTest(unittest.TestCase):
             if city["slug"] == "marechal-floriano":
                 continue
             targets = self.pages[f'municipios/{city["slug"]}/index.html'].targets
-            self.assertFalse(any("assets/atlas.mjs" in href for href in targets))
+            self.assertFalse(any("assets/indicadores.mjs" in href for href in targets))
 
 
 if __name__ == "__main__":

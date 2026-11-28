@@ -1,6 +1,6 @@
-import { data, normalize, gov26, gov22, incaper, amdiBulletin, rgps, mortality, scopeLabels, typeLabels, filterRows } from './atlas-data.mjs';
-import { categoryValues, filtersFromSearch, rowsAsCSV, scopeValues, typeValues, urlForFilters, yearValues } from './atlas-query.mjs';
-import { evidenceHash } from './atlas-series.mjs';
+import { data, normalize, gov26, gov22, incaper, amdiBulletin, rgps, mortality, scopeLabels, typeLabels, filterRows } from './indicadores-dados.mjs';
+import { categoryValues, filtersFromSearch, rowsAsCSV, scopeValues, typeValues, urlForFilters, yearValues } from './indicadores-consulta.mjs';
+import { evidenceHash } from './indicadores-series.mjs';
 import { initMunicipalNavigation } from './municipio-nav.mjs';
 
 const baseProfile={city:'Marechal Floriano',esf:'Victor Hugo',uf:'ES',date:'2026-11-23'};
