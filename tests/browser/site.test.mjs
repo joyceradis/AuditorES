@@ -77,7 +77,7 @@ async function entrance(page) {
   const heading = main.getByRole('heading', { level: 1 });
   assert.match(await heading.innerText(), /Gestão municipal\s+de saúde/);
   await main.getByRole('heading', { name: 'Cobertura documental' }).waitFor();
-  assert.equal(await main.locator('.tiles i').count(), 78);
+  assert.equal(await main.locator('.mapa-es svg path').count(), 78);
   await sansTypography(heading);
 }
 

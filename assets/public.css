@@ -61,11 +61,11 @@ button:disabled { opacity: .52; cursor: default; }
   display: inline-flex; align-items: center; gap: .58rem; color: var(--ink); text-decoration: none;
   font-size: 1.14rem; font-weight: 740; letter-spacing: -.06em;
 }
-.brand-mark { width: 2.5rem; height: 2.5rem; flex: none; }
+.brand-mark { width: 2rem; height: 2rem; flex: none; }
 .brand-name { display: grid; gap: .2rem; }
-.brand-name strong { font-size: 1.45rem; line-height: 1; letter-spacing: -.065em; }
-.brand-name small { font: 620 .63rem/1.1 var(--font-sans); letter-spacing: .09em; text-transform: uppercase; }
-.masthead { border-top: 3px solid #243f76; }
+.brand-name strong { font-size: 1.22rem; line-height: 1; letter-spacing: -.035em; font-weight: 620; }
+.brand-name small { font: 520 .58rem/1.1 var(--font-sans); letter-spacing: .09em; text-transform: uppercase; }
+
 .main-nav { display: flex; flex-wrap: wrap; gap: .1rem .4rem; font-size: .83rem; font-weight: 540; }
 .main-nav a {
   display: inline-flex; align-items: center; min-height: 2.75rem; padding: .3rem .65rem;

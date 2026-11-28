@@ -53,3 +53,7 @@ Conferência em 23/11/2026. A tabela de AMDI do [Boletim Estadual da APS 2025, p
 | Resolução CMDI nº 031/2026 | [DOM/ES, edição 3.132, p. 200](https://ioes.dio.es.gov.br/portal/edicoes/download/11656#page=200) | Aprova o calendário ordinário de reuniões para 2027. |
 
 A execução financeira requer documentos próprios, como plano de aplicação, saldo, repasses, aprovações de projetos e prestação de contas.
+
+## Malha municipal do painel estadual
+
+Os contornos simplificados dos 78 municípios vêm da [API de Malhas do IBGE](https://servicodados.ibge.gov.br/api/v3/malhas/estados/32?formato=application/vnd.geo%2Bjson&qualidade=minima&intrarregiao=municipio), consultada em 28/11/2026. O arquivo `site/malha-es.json` guarda caminhos projetados em escala equiretangular, com latitude de referência de 19,6° S, por código IBGE. A cor representa o estágio documental da ficha e é calculada na geração do painel.

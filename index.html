@@ -6,26 +6,38 @@
   <meta name="theme-color" content="#22395a">
   <meta name="description" content="Painel estadual para secretarias de saúde e controle interno. Consulte indicadores, metas da PAS e conferência documental de contratos por município capixaba.">
   <title>Dashboard estadual | Auditar Espírito Santo</title>
-  <link rel="icon" href="assets/marca.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/marca.svg?v=20261128" type="image/svg+xml">
   <link rel="preload" href="assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/public.css?v=20261124-ui">
-  <link rel="stylesheet" href="assets/home.css?v=20261124-ui">
+  <link rel="stylesheet" href="assets/public.css?v=20261128">
+  <link rel="stylesheet" href="assets/home.css?v=20261128">
   <script type="module" src="assets/home.mjs?v=20261124-ui"></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="masthead"><div class="shell header-inner">
-    <a class="brand" href="./"><img class="brand-mark" src="assets/marca.svg" alt=""><span class="brand-name"><strong>Auditar</strong><small>Espírito Santo</small></span></a>
-    <nav class="main-nav" aria-label="Navegação principal"><a aria-current="page" href="./">Dashboard</a><a href="municipios/">Municípios</a><a href="#financiamento-federal">Financiamento federal</a><a href="#metodo">Metodologia</a></nav>
+    <a class="brand" href="./"><img class="brand-mark" src="assets/marca.svg?v=20261128" alt=""><span class="brand-name"><strong>Auditar</strong><small>Espírito Santo</small></span></a>
+    <nav class="main-nav" aria-label="Navegação principal"><a aria-current="page" href="./">Painel</a><a href="municipios/">Municípios</a><a href="#financiamento-federal">Financiamento</a><a href="#metodo">Metodologia</a></nav>
   </div></header>
   <main id="conteudo" tabindex="-1">
     <header class="cover"><div class="shell opening">
-      <h1>Gestão municipal de saúde</h1>
-      <p>Indicadores, metas e contratos dos municípios do Espírito Santo.</p>
+      <div class="cover-copy"><p class="region">Espírito Santo</p>
+        <h1>Gestão municipal<br> de saúde</h1>
+        <p class="purpose">Consulte indicadores, acompanhe metas e confira os documentos dos contratos de saúde de cada município.</p>
+        <a class="consultar" href="#territorios">Consultar municípios <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="mapa-es">
+        <svg viewBox="-12 -10 232 364" role="img" aria-labelledby="map-title"><title id="map-title">Cobertura documental por município do Espírito Santo</title><!-- mapa --></svg>
+        <figcaption>Malha municipal · IBGE</figcaption>
+      </figure>
     </div></header>
-    <div class="shell dashboard-layout">
+    <div class="shell">
+    <section id="cobertura" class="coverage" aria-labelledby="coverage-title">
+      <div><h2 id="coverage-title">Cobertura documental</h2>
+        <p class="territory-total"><strong><!-- total --></strong> municípios</p></div>
+      <!-- cobertura -->
+    </section>
     <section class="directory" aria-labelledby="directory-title" id="territorios">
-      <div class="section-heading"><h2 id="directory-title">Consultar municípios</h2><a href="#cobertura">Ver cobertura</a></div>
+      <div class="section-heading"><h2 id="directory-title">Consultar municípios</h2></div>
       <div class="filters" id="filters" hidden>
         <label for="city-search">Município ou código IBGE<input type="search" id="city-search" placeholder="Nome ou código" maxlength="100" autocomplete="off"></label>
         <label for="module">Disponibilidade<select id="module"><option value="">Todos os municípios</option><option value="published">Com dados publicados</option><option value="inventory">Somente inventário contratual</option><option value="indicadores">Com indicadores</option><option value="metas">Com metas da PAS</option><option value="contratos">Com inventário contratual iniciado</option><option value="execucao">Com execução contratual publicada</option><option value="cadastro">Somente cadastro</option></select></label>
@@ -39,10 +51,7 @@
       <p id="empty" hidden>Nenhum município corresponde à busca. Altere o nome ou limpe os filtros.</p>
       <div class="pager" id="pager" hidden><button type="button" id="prev">← Anterior</button><span id="page"></span><button type="button" id="next">Próxima →</button></div>
     </section>
-    <aside id="cobertura" class="coverage" aria-labelledby="coverage-title"><h2 id="coverage-title">Cobertura documental</h2>
-      <p class="territory-total"><strong><!-- total --></strong> municípios</p>
-      <!-- cobertura -->
-    </aside></div>
+    </div>
     <section class="shell method" id="financiamento-federal" aria-labelledby="financiamento-titulo">
       <h2 id="financiamento-titulo">Financiamento federal</h2>
       <div>
