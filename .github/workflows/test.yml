@@ -20,7 +20,7 @@ jobs:
           node-version: '24'
           cache: npm
       - run: node --check auditor/workspace.js
-      - run: node --check assets/atlas.mjs
+      - run: node --check assets/indicadores.mjs
       - run: node --check assets/home.mjs
       - run: npm ci --ignore-scripts
       - run: npm test

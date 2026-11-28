@@ -10,11 +10,11 @@ const require = createRequire(import.meta.url);
 const axe = require.resolve('axe-core/axe.min.js');
 let site;
 let browser;
-let atlas;
+let marechal;
 
 before(async () => {
   site = await preview();
-  atlas = site.url + 'municipios/marechal-floriano/';
+  marechal = site.url + 'municipios/marechal-floriano/';
   browser = await chromium.launch({ executablePath: process.env.AUDITORES_CHROME || undefined });
 });
 
@@ -97,7 +97,7 @@ test('a matriz estadual permite consultar os 78 municípios sem seleção inicia
   assert.equal(await page.getByRole('cell', { name: 'Sem apuração' }).count(), 4);
 }));
 test('da visualização à ficha, com as séries e fontes corretas', async () => withPage(async page => {
-  await page.goto(atlas + '#visao-geral');
+  await page.goto(marechal + '#visao-geral');
   await page.locator('#reading-desk').waitFor();
   assert.equal(await page.locator('#reading-value').innerText(), '313');
   await sansTypography(page.locator('#reading-value'));
@@ -125,7 +125,7 @@ test('da visualização à ficha, com as séries e fontes corretas', async () =>
 }));
 
 test('busca, atalhos de recorte e exportação trabalham sobre a mesma consulta', async () => withPage(async page => {
-  await page.goto(atlas);
+  await page.goto(marechal);
   await page.getByLabel('Buscar nos indicadores de saúde').fill('risco');
   await page.getByRole('button', { name: 'Buscar', exact: true }).click();
   await page.waitForURL('**/?q=risco#indicadores');
@@ -152,9 +152,9 @@ test('busca, atalhos de recorte e exportação trabalham sobre a mesma consulta'
 }));
 
 test('links legados e cópia de perguntas continuam funcionando', async () => withPage(async page => {
-  await page.goto(atlas + '?scope=municipio#indicadores');
+  await page.goto(marechal + '?scope=municipio#indicadores');
   await page.getByText('28 registros de 37').waitFor();
-  await page.goto(atlas + '#direitos');
+  await page.goto(marechal + '#direitos');
   await page.getByRole('button', { name: 'Copiar perguntas' }).click();
   await page.getByText('Perguntas copiadas.').waitFor();
   assert.match(await page.evaluate(() => navigator.clipboard.readText()), /^1\. Essa roça/);
@@ -165,7 +165,7 @@ test('links legados e cópia de perguntas continuam funcionando', async () => wi
 }));
 
 test('o relatório e o CSV incluem todos os resultados da seleção', async () => withPage(async page => {
-  await page.goto(atlas + '?scope=municipio#indicadores');
+  await page.goto(marechal + '?scope=municipio#indicadores');
   await page.getByText('28 registros de 37').waitFor();
   assert.equal(await page.locator('#dataTable tr:visible').count(), 12);
   const [download] = await Promise.all([
@@ -242,7 +242,7 @@ test('os municípios compartilham as mesmas seções e separam dados publicados 
   }
 }));
 
-test('as âncoras antigas de Vitória levam a conteúdo útil e o ATLAS mantém sua ficha por URL', async () => withPage(async page => {
+test('as âncoras antigas de Vitória levam a conteúdo útil e o painel mantém sua ficha por URL', async () => withPage(async page => {
   const vitoria = site.url + 'municipios/vitoria/';
   for (const hash of ['#pa', '#status', '#plataforma', '#impacto']) {
     await page.goto(vitoria + hash);
@@ -258,11 +258,11 @@ test('as âncoras antigas de Vitória levam a conteúdo útil e o ATLAS mantém 
   await page.goto(vitoria + '#documentos');
   await page.locator('a[href^="https://cartadeservicos.vitoria.es.gov.br/"]:visible').first().waitFor();
 
-  await page.goto(atlas + '#aps');
+  await page.goto(marechal + '#aps');
   await page.getByText('37 registros de 37').waitFor();
   assert.equal(new URL(page.url()).hash, '#aps');
 
-  await page.goto(atlas + '#evidencia-meta-estadual-amdi-2025');
+  await page.goto(marechal + '#evidencia-meta-estadual-amdi-2025');
   await page.getByRole('dialog').getByRole('heading', { name: 'Meta estadual AMDI' }).waitFor();
   await page.keyboard.press('Escape');
   await page.waitForURL('**/#aps');
@@ -287,7 +287,7 @@ for (const width of [390, 320]) {
   test('navegação e leitura a ' + width + ' px', async () => withPage(async page => {
     const otherCities = municipalRoutes.filter(({ slug }) => slug !== 'marechal-floriano')
       .map(({ slug }) => site.url + 'municipios/' + slug + '/');
-    for (const url of [site.url, site.url + 'municipios/', atlas, atlas + '?scope=victor-hugo#indicadores', atlas + '#pessoa-idosa', ...otherCities]) {
+    for (const url of [site.url, site.url + 'municipios/', marechal, marechal + '?scope=victor-hugo#indicadores', marechal + '#pessoa-idosa', ...otherCities]) {
       await page.goto(url);
       await page.waitForLoadState('load');
       const layout = await page.evaluate(() => {
@@ -330,7 +330,7 @@ test('a consulta mantém os filtros ao voltar e ao recarregar', async () => with
 }));
 
 test('as fichas da PAS e a troca de seção funcionam na tela de 390 px', async () => withPage(async page => {
-  await page.goto(atlas + '#metas');
+  await page.goto(marechal + '#metas');
   const select = page.getByRole('combobox', { name: 'Seção de Marechal Floriano' });
   assert.equal(await select.inputValue(), '#metas');
   const card = page.locator('.plan-matrix tbody tr').first();

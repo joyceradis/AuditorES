@@ -1,4 +1,4 @@
-import { calendarYear, data, normalize } from './atlas-data.mjs';
+import { calendarYear, data, normalize } from './indicadores-dados.mjs';
 
 const queryLimit = 120;
 const slug = text => normalize(text).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

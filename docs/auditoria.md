@@ -8,12 +8,12 @@ O acompanhamento do PA São Pedro usa o fluxo de unidade, contrato, competência
 
 ## Revisão de 23/11/2026
 
-Revisão da vitrine pública, do ATLAS de Marechal Floriano, dos arquivos de referência, da área de trabalho autenticada e da publicação. Os resultados descrevem o funcionamento do repositório e as evidências que ele apresenta.
+Revisão da vitrine pública, do painel de indicadores de Marechal Floriano, dos arquivos de referência, da área de trabalho autenticada e da publicação. Os resultados descrevem o funcionamento do repositório e as evidências que ele apresenta.
 
 | Área | Achado | Correção |
 | --- | --- | --- |
 | Entrada pública | Os atalhos abriam páginas de apresentação antes de levar a uma consulta. Serra e Colatina redirecionavam da própria rota para a página inicial. | Busca de indicadores na entrada. Páginas municipais próprias com o estágio da análise, o escopo e as referências para consulta. Os endereços e âncoras anteriores continuam acessíveis. |
-| ATLAS | A página guardava dados, comportamento e conteúdo juntos. A leitura dependia da tabela e de buscas manuais dentro dos documentos de origem. | Base estruturada e funções de filtro testáveis. Fichas com URL própria, competência, medida, nota de leitura e referência. Links de PDF abrem na página do dado quando a paginação foi conferida. |
+| painel de indicadores | A página guardava dados, comportamento e conteúdo juntos. A leitura dependia da tabela e de buscas manuais dentro dos documentos de origem. | Base estruturada e funções de filtro testáveis. Fichas com URL própria, competência, medida, nota de leitura e referência. Links de PDF abrem na página do dado quando a paginação foi conferida. |
 | Cobertura das fontes | Quatro observações dos arquivos de trabalho não apareciam no explorador público. | Inclusão dos quatro agregados conferidos: agentes de saúde da ESF, óbitos por residência e dois totais de créditos do RGPS. A vitrine reúne 37 fichas. |
 | Governança da pessoa idosa | A resolução e a lei sustentavam atos de governança. A execução financeira ainda dependia de documentação. | O painel explicita os atos conferidos, os documentos de execução pendentes e o limite geográfico da AMDI. O resultado municipal e a meta estadual têm fichas próprias. |
 | Área de trabalho | Busca indisponível, filtros sem endereço compartilhável e exportação consultada novamente. A importação classificava valores divergentes como duplicatas. | Busca e filtros persistem no endereço. A exportação reproduz a seleção exibida. A importação mostra destino e quantidade, aceita repetições idênticas e rejeita atomicamente lotes com divergência de valor. Os dados existentes permanecem consultáveis no mesmo formato. |
@@ -25,13 +25,13 @@ Revisão da vitrine pública, do ATLAS de Marechal Floriano, dos arquivos de ref
 | --- | --- |
 | A página inicial usava blocos estáticos e repetia a informação em cartões e chamadas. | Uma área de leitura alterna entre notificações, risco familiar e AMDI. Cada ponto leva à ficha e ao documento correspondente, com escopo e competência próprios. |
 | O endereço de cada ficha era derivado do texto do indicador. Uma correção editorial podia quebrar citações existentes. | As chaves estão explícitas na base. Os endereços anteriores resolvem as mesmas 37 observações. |
-| A troca de recorte por atalho descartava a busca e os outros filtros. A regra de URL estava acoplada à página. | Leitura e escrita dos filtros compartilham funções testadas. A troca de recorte conserva os outros parâmetros, inclusive os que não pertencem ao ATLAS. |
+| A troca de recorte por atalho descartava a busca e os outros filtros. A regra de URL estava acoplada à página. | Leitura e escrita dos filtros compartilham funções testadas. A troca de recorte conserva os outros parâmetros, inclusive os que não pertencem ao painel de indicadores. |
 | A cópia das perguntas clínicas dependia de alertas modais. | A confirmação usa uma região de status. Sem acesso à área de transferência, as perguntas ficam disponíveis em um campo selecionável. |
 | Os testes de navegador dependiam de scripts externos ao repositório. | A suíte de navegador, suas versões e a prévia do pacote público estão versionadas e são executadas antes da publicação. |
 
 ## Revisão visual da vitrine
 
-A abertura dá acesso direto aos indicadores e ao catálogo. O gráfico usa as mesmas observações do ATLAS. A página de cada território distingue os dados que já podem ser consultados dos contratos ainda em revisão. A tipografia pública usa [Inter](https://rsms.me/inter/) no próprio pacote, com [a licença da fonte](../assets/inter-OFL.txt).
+A abertura dá acesso direto aos indicadores e ao catálogo. O gráfico usa as mesmas observações do painel de indicadores. A página de cada território distingue os dados que já podem ser consultados dos contratos ainda em revisão. A tipografia pública usa [Inter](https://rsms.me/inter/) no próprio pacote, com [a licença da fonte](../assets/inter-OFL.txt).
 
 ## Como conferir
 

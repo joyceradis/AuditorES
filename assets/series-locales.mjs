@@ -1,7 +1,7 @@
-import { scopeLabels } from './atlas-data.mjs';
-import { barScale, evidenceHash, formatReading, resolveSeries } from './atlas-series.mjs';
+import { scopeLabels } from './indicadores-dados.mjs';
+import { barScale, evidenceHash, formatReading, resolveSeries } from './indicadores-series.mjs';
 
-const atlas = './';
+const paginaMunicipal = './';
 const byId = id => document.getElementById(id);
 const choices = [...document.querySelectorAll('[data-series]')];
 const marks = byId('series-marks');
@@ -26,7 +26,7 @@ function selectPoint(index, announce = false) {
   byId('reading-explanation').textContent = series.detail;
   byId('reading-source').textContent = series.source;
   byId('reading-source').href = row.url;
-  byId('reading-evidence').href = atlas + evidenceHash(row.id);
+  byId('reading-evidence').href = paginaMunicipal + evidenceHash(row.id);
   if (announce) byId('reading-status').textContent = `${point.label}. ${scope}: ${amount}.`;
 }
 
@@ -65,7 +65,7 @@ function selectSeries(id, announce = false) {
   }));
   marks.replaceChildren(...series.points.map((point, index) => makeMark(point, index, ticks[0])));
   const more = byId('reading-more');
-  more.href = atlas + series.link;
+  more.href = paginaMunicipal + series.link;
   more.textContent = series.linkText;
   selectPoint(series.defaultIndex, announce);
   byId('reading-desk').hidden = false;

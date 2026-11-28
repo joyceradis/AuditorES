@@ -21,14 +21,24 @@ for page in \
   assets/series-locales.mjs \
   assets/home.css \
   assets/home.mjs \
-  assets/atlas.css \
-  assets/atlas-data.mjs \
-  assets/atlas-query.mjs \
-  assets/atlas-series.mjs \
-  assets/atlas.mjs
+  assets/ficha-municipal.css \
+  assets/indicadores-dados.mjs \
+  assets/indicadores-consulta.mjs \
+  assets/indicadores-series.mjs \
+  assets/indicadores.mjs
 do
   mkdir -p -- "$destination/$(dirname -- "$page")"
   install -m 644 -- "$page" "$destination/$page"
+done
+
+# URLs de versões anteriores ainda podem ser solicitadas por páginas em cache.
+for par in atlas-data.mjs:indicadores-dados.mjs \
+           atlas-query.mjs:indicadores-consulta.mjs \
+           atlas-series.mjs:indicadores-series.mjs \
+           atlas.mjs:indicadores.mjs \
+           atlas.css:ficha-municipal.css
+do
+  cp -- "$destination/assets/${par#*:}" "$destination/assets/${par%%:*}"
 done
 
 python3 -m scripts.build_municipios "$destination"

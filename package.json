@@ -3,7 +3,7 @@
   "private": true,
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test tests/test_atlas.mjs",
+    "test": "node --test tests/test_indicadores.mjs",
     "test:browser": "node --test tests/browser/site.test.mjs"
   },
   "devDependencies": {

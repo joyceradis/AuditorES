@@ -263,7 +263,7 @@ def render_city(city, config, template):
             fontes=sources.replace(SOURCE_MARKER, common_sources(config, include_local=True)),
             extras=part("marechal/extras.html"),
             fichas=part("marechal/fichas.html"),
-            aplicacao='<script type="module" src="../../assets/atlas.mjs?v=20261124-ui"></script><script type="module" src="../../assets/series-locales.mjs"></script>',
+            aplicacao='<script type="module" src="../../assets/indicadores.mjs?v=20261124-ui"></script><script type="module" src="../../assets/series-locales.mjs"></script>',
         )
     return template.substitute(values)
 

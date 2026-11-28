@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { data, filterRows } from '../assets/atlas-data.mjs';
-import { barScale, resolveSeries } from '../assets/atlas-series.mjs';
-import { filtersFromSearch, rowsAsCSV, urlForFilters } from '../assets/atlas-query.mjs';
+import { data, filterRows } from '../assets/indicadores-dados.mjs';
+import { barScale, resolveSeries } from '../assets/indicadores-series.mjs';
+import { filtersFromSearch, rowsAsCSV, urlForFilters } from '../assets/indicadores-consulta.mjs';
 
 test('cada ficha tem identidade estável, fonte e instrução de leitura', () => {
   const ids = data.map(row => row.id);
