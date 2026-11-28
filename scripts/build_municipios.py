@@ -171,6 +171,8 @@ def planning_panel(records):
 
 
 def render_dashboard(cities, studies):
+    geometry = json.loads((SITE / "malha-es.json").read_text(encoding="utf-8"))
+    map_paths = []
     groups = {"published": 0, "inventory": 0, "catalog": 0}
     rows = []
     for city in cities:
@@ -194,6 +196,8 @@ def render_dashboard(cities, studies):
             modules.append("cadastro")
         stage = "catalog" if modules == ["cadastro"] else "inventory" if modules == ["contratos"] else "published"
         groups[stage] += 1
+        shape = geometry[str(city["id"])]
+        map_paths.append(f'<path class="{stage}" d="{text(shape)}"><title>{text(city["nome"])}</title></path>')
         if stage == "catalog":
             cells = '<td colspan="3" class="catalog-only">Somente cadastro</td>'
         else:
@@ -204,11 +208,10 @@ def render_dashboard(cities, studies):
                     f'<th scope="row"><a href="{route}">{text(city["nome"])}</a><small>IBGE {city["id"]}</small></th>'
                     f'{cells}</tr>')
     labels = {"published": "Com dados publicados", "inventory": "Somente inventário contratual", "catalog": "Somente cadastro"}
-    tiles = "".join(f'<i class="{key}"></i>' * n for key, n in groups.items())
     legend = "".join(f'<li data-stage-filter="{key}"><i class="{key}" aria-hidden="true"></i><span>{labels[key]}</span><strong>{n}</strong></li>' for key, n in groups.items())
-    coverage = f'<div class="tiles" aria-hidden="true">{tiles}</div><ul class="legend" aria-label="Distribuição dos {len(cities)} municípios">{legend}</ul>'
+    coverage = f'<ul class="legend" aria-label="Distribuição dos {len(cities)} municípios">{legend}</ul>'
     template = (ROOT / "index.html").read_text(encoding="utf-8")
-    return template.replace("<!-- total -->", str(len(cities))).replace("<!-- cobertura -->", coverage).replace("<!-- municipios -->", "\n".join(rows))
+    return template.replace("<!-- mapa -->", "".join(map_paths)).replace("<!-- total -->", str(len(cities))).replace("<!-- cobertura -->", coverage).replace("<!-- municipios -->", "\n".join(rows))
 
 
 def source_item(title, url, description=""):
